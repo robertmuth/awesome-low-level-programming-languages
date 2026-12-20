@@ -524,6 +524,47 @@ void main() {
 N/A
 ```
 
+## Fid
+
+* main: https://fid-lang.org
+* repo: https://github.com/pledgeandgrow/fid
+* documentation:
+  - https://github.com/pledgeandgrow/fid/blob/main/docs/reference/reference.md (language reference)
+  - https://github.com/pledgeandgrow/fid/blob/main/docs/reference/quickstart.md (quickstart)
+* discussion: N/A
+* implementation-language: Fid (self-hosted: a 3-stage bootstrap checks that stage 2 and stage 3 emit identical C; a frozen Rust implementation remains as the bootstrap reference)
+* meta-programming: `comptime` expressions, blocks and functions with reflection; generics with const parameters; no macros
+* backends: own machine-code generators for Windows x64 (PE) and Linux x86-64/AArch64/RISC-V (static ELF) with no assembler, linker or C compiler; also C99, WASM/WASI and SPIR-V
+* major projects using the language: the compiler itself
+* syntax: Rust-like, types after names, bidirectional type inference
+* memory management: ownership with compiler-inserted frees, no garbage collector; what the compiler cannot prove finished lives until exit. Regions with compile-time memory budgets; `Rc`/`Arc` for shared ownership
+* highlights:
+  - borrow checking with lifetimes usually inferred
+  - capabilities on imports (`use m with { IO, FS }`) and transitive `sandbox { }` blocks
+  - effects (`!IO`, `!Net`, `!{}` for pure) inferred across the call graph, with resumable handlers
+  - checked annotations: `@crashfree`, `@gas(N)`, `@deterministic`, `@realtime`, `@constant_time` (checked on the machine code), `@secret`/`@tainted` information flow
+  - one binary is the compiler, interpreter, test runner, fuzzer, formatter, linter, debugger, profiler and language server
+  - cross-compiles with no external tools; emits DWARF/PDB debug info; bare metal (Multiboot, UEFI, Cortex-M)
+
+```
+fn main() {
+    println("Hello World");
+}
+```
+
+```
+fn fib(n: i64) -> i64 {
+    if n < 2 {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+
+fn main() {
+    println(int_to_str(fib(20)));
+}
+```
+
 ## Forth
 
 * main: N/A
