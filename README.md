@@ -195,6 +195,35 @@ namespace Hello
 N/A
 ```
 
+## Blood
+
+* main: https://blood-lang.org/
+* repo: https://github.com/anomalyco/blood
+* documentation: https://blood-lang.org/docs
+* discussion: https://github.com/anomalyco/blood/discussions
+* implementation-language: Blood (self-hosting)
+* meta-programming: comptime, generics, derive/attributes
+* backends: native (LLVM), WebAssembly
+* major projects using the language: N/A (pre-alpha)
+* syntax: curly braces, type after identifier, `needs`/`fails` effect annotations
+* highlights:
+  - compile-time ownership checks without a garbage collector
+  - typed effects and explicit capability grants
+  - built-in property-based testing and verification (pkg/verify)
+* [pldb](https://pldb.pub/concepts/blood.html)
+
+```
+fn main() {
+    std.sys.Stdio.write_out("Hello, world!\n")
+}
+```
+
+```
+fn fib(n: u64) -> u64 {
+    if n < 2 { n } else { fib(n - 1) + fib(n - 2) }
+}
+```
+
 ## C
 
 * main: N/A
