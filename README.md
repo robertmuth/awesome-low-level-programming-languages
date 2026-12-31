@@ -1120,6 +1120,50 @@ begin
 end;
 ```
 
+## Rattle
+
+* main: https://github.com/anthropics/rattle
+* repo: https://github.com/anthropics/rattle
+* documentation:
+  - https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md
+  - https://rattle-lang.org/ (community field guide, tutorial, and Rust/Lean/Verus comparison)
+* implementation-language: Rust, Lean, Agda, and Rattle (self-hosted verified backend)
+* meta-programming:
+  - generics/traits
+  - macros
+* backends: native x86-64 Linux (verified optimizing backend)
+* major projects using the language: N/A (unmaintained research preview; not security audited)
+* syntax: Rust-like, curly braces, type to the right of identifier, `requires`/`ensures` contract clauses
+* highlights:
+  - end-to-end formal verification from source contracts down to x86-64 machine bytes
+  - bundled AnTT dependent type theory proof assistant
+  - memory safety by default via Rust-like ownership semantics
+  - unmaintained research preview; x86-64 Linux only upstream
+* [pldb](https://pldb.pub/concepts/rattle.html)
+
+```
+#[unconfined]
+fn main() -> u8 {
+    println!("Hello World!");
+    0
+}
+```
+
+```
+fn fib(n: u64) -> u64 {
+    let mut prev: u64 = 0;
+    let mut curr: u64 = 1;
+    let mut i: u64 = 0;
+    while i < n {
+        let next = prev + curr;
+        prev = curr;
+        curr = next;
+        i = i + 1;
+    }
+    prev
+}
+```
+
 ## Rust
 
 * main: https://www.rust-lang.org/
