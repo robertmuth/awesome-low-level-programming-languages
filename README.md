@@ -1399,6 +1399,51 @@ fn main() export {
 N/A
 ```
 
+## Vexil
+
+* main: https://l4rp7.github.io/vexil/
+* repo: https://github.com/l4rp7/vexil
+* documentation:
+  - https://github.com/l4rp7/vexil/blob/main/README.md
+  - https://github.com/l4rp7/vexil/blob/main/docs/THREAT_MODEL.md
+* discussion:
+  - https://github.com/l4rp7/vexil/discussions
+* implementation-language: Rust (zero external crate dependencies)
+* error-handling: typed error union (`T ! E`) with `?` propagation and `guard ... else fail`
+* meta-programming: N/A
+* backends: C11, WebAssembly/WASI
+* major projects using the language:
+  - https://github.com/l4rp7/verified-science-proofs
+* syntax: curly braces, type to the right of identifier
+* highlights:
+  - compiles directly to C11 and WebAssembly/WASI with no GC or managed runtime
+  - built-in `pre`/`post` contracts and `@[io]` algebraic effect annotations
+  - integrated exact `BigInt` scientific verification kernel and tamper-evident preprint sealer
+
+```
+mod hello;
+
+fn main() @[io] -> void {
+    print("Hello, world!");
+}
+```
+
+```
+fn fib(n: int) -> int pre(n >= 0) post(result >= 0) {
+    guard n > 1 else return n;
+    mut a = 0;
+    mut b = 1;
+    mut i = 2;
+    while i <= n {
+        let next = a + b;
+        a = b;
+        b = next;
+        i = i + 1;
+    }
+    return b;
+}
+```
+
 ## Vox
 
 * main: https://github.com/MrSmith33/vox
